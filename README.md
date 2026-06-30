@@ -139,6 +139,20 @@ http://127.0.0.1:5000
 
 ---
 
+## 📷 Application Screenshots
+
+### Home Page
+
+![Home Page](screenshots/home.png)
+
+### Input Form
+
+![Input Form](screenshots/input.png)
+
+### Prediction Result
+
+![Prediction Result](screenshots/prediction.png)
+
 ## 🎯 Future Improvements
 
 - Hyperparameter tuning using GridSearchCV
