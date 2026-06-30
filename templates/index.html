@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>California House Price Prediction</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .card{
+            width:900px;
+            border:none;
+            border-radius:20px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .card-header{
+            background:#4f46e5;
+            color:white;
+            text-align:center;
+            border-radius:20px 20px 0 0 !important;
+            padding:20px;
+        }
+
+        .btn-predict{
+            background:#4f46e5;
+            color:white;
+            width:100%;
+            font-size:18px;
+            padding:12px;
+        }
+
+        .btn-predict:hover{
+            background:#3730a3;
+            color:white;
+        }
+
+        .prediction-box{
+            background:#f3f4f6;
+            border-left:5px solid #4f46e5;
+            padding:15px;
+            margin-top:20px;
+            border-radius:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="card-header">
+        <h1>🏠 House Price Prediction</h1>
+        <p class="mb-0">Machine Learning Powered Real Estate Estimator</p>
+    </div>
+
+    <div class="card-body p-4">
+
+        <form action="/predict" method="POST">
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label>Longitude</label>
+                    <input type="number" step="any" class="form-control" name="longitude" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Latitude</label>
+                    <input type="number" step="any" class="form-control" name="latitude" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Housing Median Age</label>
+                    <input type="number" class="form-control" name="housing_median_age" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Total Rooms</label>
+                    <input type="number" class="form-control" name="total_rooms" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Total Bedrooms</label>
+                    <input type="number" class="form-control" name="total_bedrooms" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Population</label>
+                    <input type="number" class="form-control" name="population" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Households</label>
+                    <input type="number" class="form-control" name="households" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Median Income</label>
+                    <input type="number" step="any" class="form-control" name="median_income" required>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <label>Ocean Proximity</label>
+                    <select class="form-select" name="ocean_proximity">
+
+                        <option value="<1H OCEAN"><1H OCEAN</option>
+                        <option value="INLAND">INLAND</option>
+                        <option value="ISLAND">ISLAND</option>
+                        <option value="NEAR BAY">NEAR BAY</option>
+                        <option value="NEAR OCEAN">NEAR OCEAN</option>
+
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-predict">
+                Predict House Price
+            </button>
+
+        </form>
+
+        {% if prediction_text %}
+        <div class="prediction-box">
+            <h3>Prediction Result</h3>
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
